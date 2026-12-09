@@ -1,0 +1,119 @@
+[
+  {
+    "id": "f600-dia-de-pago",
+    "file": "/audio/local/f600-dia-de-pago.mp3",
+    "title": "Dia de pago",
+    "artist": "F600",
+    "album": "At Home Like a Tourist [pn063]",
+    "duration": 248,
+    "cover": "/covers/local/f600-dia-de-pago.jpg"
+  },
+  {
+    "id": "f600-god-s-interface",
+    "file": "/audio/local/f600-god-s-interface.mp3",
+    "title": "God's Interface",
+    "artist": "F600",
+    "album": "At Home Like a Tourist [pn063]",
+    "duration": 188,
+    "cover": "/covers/local/f600-god-s-interface.jpg"
+  },
+  {
+    "id": "f600-sr-acrata",
+    "file": "/audio/local/f600-sr-acrata.mp3",
+    "title": "Sr. Acrata",
+    "artist": "F600",
+    "album": "At Home Like a Tourist [pn063]",
+    "duration": 184,
+    "cover": "/covers/local/f600-sr-acrata.jpg"
+  },
+  {
+    "id": "marc-atmost-afterwards",
+    "file": "/audio/local/marc-atmost-afterwards.mp3",
+    "title": "Afterwards",
+    "artist": "Marc Atmost",
+    "album": "Farewell Note",
+    "duration": 500,
+    "cover": "/covers/local/marc-atmost-afterwards.jpg"
+  },
+  {
+    "id": "marc-atmost-disappear-a-bit-louder-mix",
+    "file": "/audio/local/marc-atmost-disappear-a-bit-louder-mix.mp3",
+    "title": "Disappear (A Bit Louder Mix)",
+    "artist": "Marc Atmost",
+    "album": "Farewell Note",
+    "duration": 435,
+    "cover": "/covers/local/marc-atmost-disappear-a-bit-louder-mix.jpg"
+  },
+  {
+    "id": "mineral-everytime-you-are-near",
+    "file": "/audio/local/mineral-everytime-you-are-near.mp3",
+    "title": "Everytime You Are Near",
+    "artist": "Mineral",
+    "album": "Still Waiting / Everytime You Are Near",
+    "duration": 383,
+    "cover": "/covers/local/mineral-everytime-you-are-near.jpg"
+  },
+  {
+    "id": "mineral-still-waiting",
+    "file": "/audio/local/mineral-still-waiting.mp3",
+    "title": "Still Waiting",
+    "artist": "Mineral",
+    "album": "Still Waiting / Everytime You Are Near",
+    "duration": 514,
+    "cover": "/covers/local/mineral-still-waiting.jpg"
+  },
+  {
+    "id": "missqulater-tender-song2",
+    "file": "/audio/local/missqulater-tender-song2.mp3",
+    "title": "Tender Song2",
+    "artist": "Missqulater",
+    "album": "Tender Trax",
+    "duration": 148,
+    "cover": "/covers/local/missqulater-tender-song2.png"
+  },
+  {
+    "id": "missqulater-twinky",
+    "file": "/audio/local/missqulater-twinky.mp3",
+    "title": "Twinky",
+    "artist": "Missqulater",
+    "album": "Tender Trax",
+    "duration": 207,
+    "cover": "/covers/local/missqulater-twinky.png"
+  },
+  {
+    "id": "unas-escape",
+    "file": "/audio/local/unas-escape.mp3",
+    "title": "ESCAPE",
+    "artist": "UNAS",
+    "album": "8-BIT RNR",
+    "duration": 222,
+    "cover": ""
+  },
+  {
+    "id": "unas-press-start",
+    "file": "/audio/local/unas-press-start.mp3",
+    "title": "PRESS START",
+    "artist": "UNAS",
+    "album": "8-BIT RNR",
+    "duration": 176,
+    "cover": ""
+  },
+  {
+    "id": "wask-despair",
+    "file": "/audio/local/wask-despair.mp3",
+    "title": "Despair",
+    "artist": "Wask",
+    "album": "[SHRE007] Despair",
+    "duration": 299,
+    "cover": ""
+  },
+  {
+    "id": "karol-g-bby-wow",
+    "file": "/audio/local/karol-g-bby-wow.flac",
+    "title": "BbY WOW",
+    "artist": "KAROL G",
+    "album": "NO ME ARREPIENTO DE SENTIR TANTO",
+    "duration": 226,
+    "cover": "/covers/local/karol-g-bby-wow.jpg"
+  }
+]

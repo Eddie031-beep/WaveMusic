@@ -1,0 +1,32 @@
+node_modules
+.next
+out
+build
+.DS_Store
+*.pem
+npm-debug.log*
+.env*
+!.env.example
+next-env.d.ts
+*.tsbuildinfo
+
+# Music files: personal library, downloads and imports stay on this computer
+public/audio/
+import/
+wavemusic-kit/server/media/
+*.mp3
+*.flac
+*.wav
+*.m4a
+*.webm
+*.opus
+
+# Music server state: database, caches and logs
+wavemusic-kit/server/*.db
+wavemusic-kit/server/*.db-*
+wavemusic-kit/server/.*.json
+*.log
+
+# Local screenshots and scratch tests
+/shot-*.png
+/test-*.js

@@ -30,3 +30,7 @@ wavemusic-kit/server/.*.json
 # Local screenshots and scratch tests
 /shot-*.png
 /test-*.js
+
+# App del teléfono: los proyectos nativos se generan en GitHub Actions
+movil/ios/
+movil/android/

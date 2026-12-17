@@ -1,0 +1,14 @@
+{
+  "appId": "com.wavemusic.app",
+  "appName": "WaveMusic",
+  "webDir": "www",
+  "backgroundColor": "#121212",
+  "ios": {
+    "contentInset": "never"
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}

@@ -1,0 +1,107 @@
+# Builds the WaveMusic phone app (movil/, Capacitor) as an unsigned .ipa.
+# SideStore, AltStore or Sideloadly sign it with your own Apple ID when installing.
+name: App del iPhone (movil)
+
+on:
+  workflow_dispatch:
+  # A manual run only shows up once this file is on main: a push to any branch also builds it.
+  push:
+    paths:
+      - "movil/**"
+      - ".github/workflows/movil-ipa.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  ipa:
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+    defaults:
+      run:
+        working-directory: movil
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: movil/package-lock.json
+
+      - run: npm ci
+
+      - name: Generate the iOS project
+        run: npx cap add ios
+
+      - name: Keep playing with the screen locked
+        run: |
+          plist=ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :UIBackgroundModes array" "$plist"
+          /usr/libexec/PlistBuddy -c "Add :UIBackgroundModes:0 string audio" "$plist"
+          # Audio session "playback": sounds with the silent switch on and keeps going when locked.
+          python3 - <<'EOF'
+          p = "ios/App/App/AppDelegate.swift"
+          s = open(p).read()
+          if "AVFoundation" not in s:
+              s = s.replace("import UIKit", "import UIKit\nimport AVFoundation", 1)
+          anchor = "didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {"
+          assert anchor in s, "AppDelegate changed: update this step"
+          s = s.replace(anchor, anchor + "\n        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)\n        try? AVAudioSession.sharedInstance().setActive(true)", 1)
+          open(p, "w").write(s)
+          EOF
+          grep -n "AVAudioSession" ios/App/App/AppDelegate.swift
+
+      - run: npx cap sync ios
+
+      - name: Build without signing
+        run: |
+          xcodebuild \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            > xcodebuild.log 2>&1 || {
+              grep -E "error:|BUILD FAILED" xcodebuild.log | sort -u | head -40
+              tail -40 xcodebuild.log
+              exit 1
+            }
+
+      - name: Check the app
+        run: |
+          app=build/Build/Products/Release-iphoneos/App.app
+          test -s "$app/public/index.html"
+          test -s "$app/public/app.js"
+          plist() { /usr/libexec/PlistBuddy -c "Print $1" "$app/Info.plist"; }
+          test "$(plist :CFBundleIdentifier)" = com.wavemusic.app
+          test "$(plist :UIBackgroundModes:0)" = audio
+          lipo -archs "$app/App" | grep -qw arm64
+
+      - name: Package
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/App.app Payload/WaveMusic.app
+          zip -qry WaveMusic.ipa Payload
+          ls -lh WaveMusic.ipa
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: WaveMusic-iPhone
+          path: movil/WaveMusic.ipa
+          if-no-files-found: error
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: xcodebuild-log
+          path: movil/xcodebuild.log
+          if-no-files-found: ignore
+          retention-days: 3

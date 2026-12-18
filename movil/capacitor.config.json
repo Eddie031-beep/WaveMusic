@@ -3,12 +3,11 @@
   "appName": "WaveMusic",
   "webDir": "www",
   "backgroundColor": "#121212",
+  "server": {
+    "url": "https://wavemusic-web.vercel.app",
+    "allowNavigation": ["wavemusic-web.vercel.app"]
+  },
   "ios": {
     "contentInset": "never"
-  },
-  "plugins": {
-    "CapacitorHttp": {
-      "enabled": true
-    }
   }
 }
